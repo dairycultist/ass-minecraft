@@ -101,6 +101,23 @@ public class TileWorld implements Disposable {
         return chunk.globalGet(globalX, globalY, globalZ);
     }
 
+    /** Returns a TileInstance representing the tile at the given global position.
+     * Will NOT create a chunk to accomodate the tile, returning null if the global
+     * position does not belong to a chunk.
+     * 
+     * Useful for when you're iterating over the list of chunks, since you're not
+     * allowed to modify the array then.
+    */
+    public TileInstance getTileInstanceNullable(int globalX, int globalY, int globalZ) {
+
+        Chunk chunk = getChunkThatContains(globalX, globalY, globalZ);
+
+        if (chunk == null)
+            return null;
+        
+        return chunk.globalGet(globalX, globalY, globalZ);
+    }
+
     private Chunk getChunkThatContains(int globalX, int globalY, int globalZ) {
 
         for (Chunk chunk : chunks) {
@@ -252,6 +269,11 @@ public class TileWorld implements Disposable {
 
         public Tile getTile() {
             return tile;
+        }
+
+        // a helper since instance.getTile().meshProvider.isSideOcclusive(...) is so long
+        public boolean isSideOcclusive(TileInstance instance, Tile.Side side) {
+            return tile.meshProvider.isSideOcclusive(instance, side);
         }
 
         /** Sets the tile represented by this TileInstance to the Tile with the given id.

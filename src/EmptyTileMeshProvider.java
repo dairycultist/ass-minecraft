@@ -11,5 +11,8 @@ public class EmptyTileMeshProvider extends TileMeshProvider {
                                 Random random) {
     }
 
+    public boolean isSideOcclusive(TileWorld.TileInstance instance, Tile.Side side) {
+        return false;
+    }
 }
 

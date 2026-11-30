@@ -30,84 +30,119 @@ public class BlockTileMeshProvider extends TileMeshProvider {
         c11.setUV(u1, v1);
         c10.setUV(u1, v0);
 
+        // add faces, assuming the tile in that direction does not have a solid side in our direction
+        TileWorld.TileInstance instance;
+
         // +y
-        c00.setPos(localX + 0, localY + 1, localZ + 0);
-        c01.setPos(localX + 0, localY + 1, localZ + 1);
-        c11.setPos(localX + 1, localY + 1, localZ + 1);
-        c10.setPos(localX + 1, localY + 1, localZ + 0);
+        instance = tileWorld.getTileInstanceNullable(globalX, globalY + 1, globalZ);
 
-        c00.setNor(0, 1, 0);
-        c01.setNor(0, 1, 0);
-        c11.setNor(0, 1, 0);
-        c10.setNor(0, 1, 0);
+        if (instance == null || !instance.isSideOcclusive(instance, Tile.Side.NEG_Y)) {
 
-        builder.rect(c00, c01, c11, c10);
+            c00.setPos(localX + 0, localY + 1, localZ + 0);
+            c01.setPos(localX + 0, localY + 1, localZ + 1);
+            c11.setPos(localX + 1, localY + 1, localZ + 1);
+            c10.setPos(localX + 1, localY + 1, localZ + 0);
+
+            c00.setNor(0, 1, 0);
+            c01.setNor(0, 1, 0);
+            c11.setNor(0, 1, 0);
+            c10.setNor(0, 1, 0);
+
+            builder.rect(c00, c01, c11, c10);
+        }
 
         // -y
-        c00.setPos(localX + 0, localY, localZ + 0);
-        c01.setPos(localX + 1, localY, localZ + 0);
-        c11.setPos(localX + 1, localY, localZ + 1);
-        c10.setPos(localX + 0, localY, localZ + 1);
+        instance = tileWorld.getTileInstanceNullable(globalX, globalY - 1, globalZ);
 
-        c00.setNor(0, -1, 0);
-        c01.setNor(0, -1, 0);
-        c11.setNor(0, -1, 0);
-        c10.setNor(0, -1, 0);
+        if (instance == null || !instance.isSideOcclusive(instance, Tile.Side.POS_Y)) {
 
-        builder.rect(c00, c01, c11, c10);
+            c00.setPos(localX + 0, localY, localZ + 0);
+            c01.setPos(localX + 1, localY, localZ + 0);
+            c11.setPos(localX + 1, localY, localZ + 1);
+            c10.setPos(localX + 0, localY, localZ + 1);
+
+            c00.setNor(0, -1, 0);
+            c01.setNor(0, -1, 0);
+            c11.setNor(0, -1, 0);
+            c10.setNor(0, -1, 0);
+
+            builder.rect(c00, c01, c11, c10);
+        }
 
         // +x
-        c00.setPos(localX + 1, localY + 1, localZ + 1);
-        c01.setPos(localX + 1, localY + 0, localZ + 1);
-        c11.setPos(localX + 1, localY + 0, localZ + 0);
-        c10.setPos(localX + 1, localY + 1, localZ + 0);
+        instance = tileWorld.getTileInstanceNullable(globalX + 1, globalY, globalZ);
 
-        c00.setNor(1, 0, 0);
-        c01.setNor(1, 0, 0);
-        c11.setNor(1, 0, 0);
-        c10.setNor(1, 0, 0);
+        if (instance == null || !instance.isSideOcclusive(instance, Tile.Side.NEG_X)) {
+            c00.setPos(localX + 1, localY + 1, localZ + 1);
+            c01.setPos(localX + 1, localY + 0, localZ + 1);
+            c11.setPos(localX + 1, localY + 0, localZ + 0);
+            c10.setPos(localX + 1, localY + 1, localZ + 0);
 
-        builder.rect(c00, c01, c11, c10);
+            c00.setNor(1, 0, 0);
+            c01.setNor(1, 0, 0);
+            c11.setNor(1, 0, 0);
+            c10.setNor(1, 0, 0);
+
+            builder.rect(c00, c01, c11, c10);
+        }
 
         // -x
-        c00.setPos(localX, localY + 1, localZ + 0);
-        c01.setPos(localX, localY + 0, localZ + 0);
-        c11.setPos(localX, localY + 0, localZ + 1);
-        c10.setPos(localX, localY + 1, localZ + 1);
+        instance = tileWorld.getTileInstanceNullable(globalX - 1, globalY, globalZ);
 
-        c00.setNor(-1, 0, 0);
-        c01.setNor(-1, 0, 0);
-        c11.setNor(-1, 0, 0);
-        c10.setNor(-1, 0, 0);
+        if (instance == null || !instance.isSideOcclusive(instance, Tile.Side.POS_X)) {
 
-        builder.rect(c00, c01, c11, c10);
+            c00.setPos(localX, localY + 1, localZ + 0);
+            c01.setPos(localX, localY + 0, localZ + 0);
+            c11.setPos(localX, localY + 0, localZ + 1);
+            c10.setPos(localX, localY + 1, localZ + 1);
+
+            c00.setNor(-1, 0, 0);
+            c01.setNor(-1, 0, 0);
+            c11.setNor(-1, 0, 0);
+            c10.setNor(-1, 0, 0);
+
+            builder.rect(c00, c01, c11, c10);
+        }
 
         // +z
-        c00.setPos(localX + 0, localY + 1, localZ + 1);
-        c01.setPos(localX + 0, localY + 0, localZ + 1);
-        c11.setPos(localX + 1, localY + 0, localZ + 1);
-        c10.setPos(localX + 1, localY + 1, localZ + 1);
+        instance = tileWorld.getTileInstanceNullable(globalX, globalY, globalZ + 1);
 
-        c00.setNor(0, 0, 1);
-        c01.setNor(0, 0, 1);
-        c11.setNor(0, 0, 1);
-        c10.setNor(0, 0, 1);
+        if (instance == null || !instance.isSideOcclusive(instance, Tile.Side.NEG_Z)) {
 
-        builder.rect(c00, c01, c11, c10);
+            c00.setPos(localX + 0, localY + 1, localZ + 1);
+            c01.setPos(localX + 0, localY + 0, localZ + 1);
+            c11.setPos(localX + 1, localY + 0, localZ + 1);
+            c10.setPos(localX + 1, localY + 1, localZ + 1);
+
+            c00.setNor(0, 0, 1);
+            c01.setNor(0, 0, 1);
+            c11.setNor(0, 0, 1);
+            c10.setNor(0, 0, 1);
+
+            builder.rect(c00, c01, c11, c10);
+        }
 
         // -z
-        c00.setPos(localX + 1, localY + 1, localZ);
-        c01.setPos(localX + 1, localY + 0, localZ);
-        c11.setPos(localX + 0, localY + 0, localZ);
-        c10.setPos(localX + 0, localY + 1, localZ);
+        instance = tileWorld.getTileInstanceNullable(globalX, globalY, globalZ - 1);
 
-        c00.setNor(0, 0, -1);
-        c01.setNor(0, 0, -1);
-        c11.setNor(0, 0, -1);
-        c10.setNor(0, 0, -1);
+        if (instance == null || !instance.isSideOcclusive(instance, Tile.Side.POS_Z)) {
 
-        builder.rect(c00, c01, c11, c10);
+            c00.setPos(localX + 1, localY + 1, localZ);
+            c01.setPos(localX + 1, localY + 0, localZ);
+            c11.setPos(localX + 0, localY + 0, localZ);
+            c10.setPos(localX + 0, localY + 1, localZ);
+
+            c00.setNor(0, 0, -1);
+            c01.setNor(0, 0, -1);
+            c11.setNor(0, 0, -1);
+            c10.setNor(0, 0, -1);
+
+            builder.rect(c00, c01, c11, c10);
+        }
     }
 
+    public boolean isSideOcclusive(TileWorld.TileInstance instance, Tile.Side side) {
+        return true;
+    }
 }
 

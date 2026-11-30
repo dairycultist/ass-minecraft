@@ -1,6 +1,10 @@
 
 public class Tile {
 
+    public enum Side {
+        POS_X, POS_Y, POS_Z, NEG_X, NEG_Y, NEG_Z
+    }
+
     // the string ID. Air is always null
     public final String id;
 

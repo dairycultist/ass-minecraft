@@ -16,4 +16,7 @@ public abstract class TileMeshProvider {
                                         int globalX, int globalY, int globalZ,
                                         TileWorld tileWorld,
                                         Random random);
+    
+    /** Can adjacent blocks on that side cull their adjacent geometry without visual artefacts? */
+    public abstract boolean isSideOcclusive(TileWorld.TileInstance instance, Tile.Side side);
 }
