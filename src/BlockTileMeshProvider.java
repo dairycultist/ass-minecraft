@@ -14,7 +14,11 @@ public class BlockTileMeshProvider extends TileMeshProvider {
         this.v1 = v1;
     }
 
-    public void appendToBuilder(MeshPartBuilder builder, int localX, int localY, int localZ, Random random) {
+    public void appendToBuilder(MeshPartBuilder builder,
+                                int localX, int localY, int localZ,
+                                int globalX, int globalY, int globalZ,
+                                TileWorld tileWorld,
+                                Random random) {
 
         MeshPartBuilder.VertexInfo c00 = new MeshPartBuilder.VertexInfo();
         MeshPartBuilder.VertexInfo c01 = new MeshPartBuilder.VertexInfo();

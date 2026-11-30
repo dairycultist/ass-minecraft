@@ -4,7 +4,11 @@ import java.util.Random;
 
 public class EmptyTileMeshProvider extends TileMeshProvider {
 
-    public void appendToBuilder(MeshPartBuilder builder, int localX, int localY, int localZ, Random random) {
+    public void appendToBuilder(MeshPartBuilder builder,
+                                int localX, int localY, int localZ,
+                                int globalX, int globalY, int globalZ,
+                                TileWorld tileWorld,
+                                Random random) {
     }
 
 }

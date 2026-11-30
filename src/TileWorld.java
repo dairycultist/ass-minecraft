@@ -89,6 +89,7 @@ public class TileWorld implements Disposable {
         if (chunk == null) {
             
             chunk = new Chunk(
+                this,
                 Math.floorDiv(globalX, Chunk.CHUNK_DIM),
                 Math.floorDiv(globalY, Chunk.CHUNK_DIM),
                 Math.floorDiv(globalZ, Chunk.CHUNK_DIM)
@@ -157,10 +158,12 @@ public class TileWorld implements Disposable {
         ModelInstance instance;
         int[] tileData; // currently each entry is an int[1] just storing the tile's index, but eventually it might grow to include metadata and stuff
         boolean dirty;
-        final int x, y, z;
+        final TileWorld world;
+        final int x, y, z; // global block coordinates
 
-        Chunk(int chunkX, int chunkY, int chunkZ) {
+        Chunk(TileWorld world, int chunkX, int chunkY, int chunkZ) {
 
+            this.world = world;
             x = chunkX * CHUNK_DIM;
             y = chunkY * CHUNK_DIM;
             z = chunkZ * CHUNK_DIM;
@@ -206,7 +209,14 @@ public class TileWorld implements Disposable {
                     for (int x = 0; x < CHUNK_DIM; x++) {
 
                         random.setSeed(x * 3 + y * 5 + z * 7);
-                        ModLoader.tiles[tileData[x + z * CHUNK_DIM + y * CHUNK_DIM * CHUNK_DIM]].meshProvider.appendToBuilder(meshBuilder, x, y, z, random);
+                        ModLoader.tiles[tileData[x + z * CHUNK_DIM + y * CHUNK_DIM * CHUNK_DIM]].meshProvider
+                            .appendToBuilder(
+                                meshBuilder,
+                                x, y, z,
+                                x + this.x, y + this.y, z + this.z,
+                                world,
+                                random
+                            );
                     }
                 }
             }
