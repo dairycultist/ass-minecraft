@@ -238,14 +238,15 @@ public class TileWorld implements Disposable {
 
                         random.setSeed(x * 3 + y * 5 + z * 7);
 
-                        ModLoader.tiles[tileData[localToTileIndex(x, y, z)]].meshProvider
-                            .appendToBuilder(
-                                meshBuilder,
-                                x, y, z,
-                                x + this.x, y + this.y, z + this.z,
-                                world,
-                                random
-                            );
+                        TileInstance instance = globalGet(x + this.x, y + this.y, z + this.z);
+
+                        instance.tile.meshProvider.appendToBuilder(
+                            meshBuilder,
+                            x, y, z,
+                            instance,
+                            world,
+                            random
+                        );
                     }
                 }
             }
@@ -270,6 +271,7 @@ public class TileWorld implements Disposable {
         private Tile tile;
         private final Chunk source;
 
+        /** Make sure the tile parameter is the actual tile at the global position in the source chunk. */
         private TileInstance(Chunk source, int globalX, int globalY, int globalZ, Tile tile) {
 
             this.source = source;

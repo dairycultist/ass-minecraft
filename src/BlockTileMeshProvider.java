@@ -16,7 +16,7 @@ public class BlockTileMeshProvider extends TileMeshProvider {
 
     public void appendToBuilder(MeshPartBuilder builder,
                                 int localX, int localY, int localZ,
-                                int globalX, int globalY, int globalZ,
+                                TileWorld.TileInstance tileInstance,
                                 TileWorld tileWorld,
                                 Random random) {
 
@@ -34,7 +34,7 @@ public class BlockTileMeshProvider extends TileMeshProvider {
         TileWorld.TileInstance instance;
 
         // +y
-        instance = tileWorld.getTileInstanceNullable(globalX, globalY + 1, globalZ);
+        instance = tileWorld.getTileInstanceNullable(tileInstance.x, tileInstance.y + 1, tileInstance.z);
 
         if (instance == null || !instance.isSideOcclusive(instance, Tile.Side.NEG_Y)) {
 
@@ -52,7 +52,7 @@ public class BlockTileMeshProvider extends TileMeshProvider {
         }
 
         // -y
-        instance = tileWorld.getTileInstanceNullable(globalX, globalY - 1, globalZ);
+        instance = tileWorld.getTileInstanceNullable(tileInstance.x, tileInstance.y - 1, tileInstance.z);
 
         if (instance == null || !instance.isSideOcclusive(instance, Tile.Side.POS_Y)) {
 
@@ -70,7 +70,7 @@ public class BlockTileMeshProvider extends TileMeshProvider {
         }
 
         // +x
-        instance = tileWorld.getTileInstanceNullable(globalX + 1, globalY, globalZ);
+        instance = tileWorld.getTileInstanceNullable(tileInstance.x + 1, tileInstance.y, tileInstance.z);
 
         if (instance == null || !instance.isSideOcclusive(instance, Tile.Side.NEG_X)) {
             c00.setPos(localX + 1, localY + 1, localZ + 1);
@@ -87,7 +87,7 @@ public class BlockTileMeshProvider extends TileMeshProvider {
         }
 
         // -x
-        instance = tileWorld.getTileInstanceNullable(globalX - 1, globalY, globalZ);
+        instance = tileWorld.getTileInstanceNullable(tileInstance.x - 1, tileInstance.y, tileInstance.z);
 
         if (instance == null || !instance.isSideOcclusive(instance, Tile.Side.POS_X)) {
 
@@ -105,7 +105,7 @@ public class BlockTileMeshProvider extends TileMeshProvider {
         }
 
         // +z
-        instance = tileWorld.getTileInstanceNullable(globalX, globalY, globalZ + 1);
+        instance = tileWorld.getTileInstanceNullable(tileInstance.x, tileInstance.y, tileInstance.z + 1);
 
         if (instance == null || !instance.isSideOcclusive(instance, Tile.Side.NEG_Z)) {
 
@@ -123,7 +123,7 @@ public class BlockTileMeshProvider extends TileMeshProvider {
         }
 
         // -z
-        instance = tileWorld.getTileInstanceNullable(globalX, globalY, globalZ - 1);
+        instance = tileWorld.getTileInstanceNullable(tileInstance.x, tileInstance.y, tileInstance.z - 1);
 
         if (instance == null || !instance.isSideOcclusive(instance, Tile.Side.POS_Z)) {
 

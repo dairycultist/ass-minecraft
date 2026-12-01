@@ -6,7 +6,7 @@ public class EmptyTileMeshProvider extends TileMeshProvider {
 
     public void appendToBuilder(MeshPartBuilder builder,
                                 int localX, int localY, int localZ,
-                                int globalX, int globalY, int globalZ,
+                                TileWorld.TileInstance tileInstance,
                                 TileWorld tileWorld,
                                 Random random) {
     }

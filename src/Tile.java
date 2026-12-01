@@ -5,6 +5,11 @@ public class Tile {
         POS_X, POS_Y, POS_Z, NEG_X, NEG_Y, NEG_Z
     }
 
+    // TODO store mappings from metadata id string to bit positions/lengths in the metadata short generated at mod load
+    // TODO there are some reserved strings (like XZ_2_ROTATION, XYZ_3_ROTATION, XZ_4_ROTATION, XYZ_6_ROTATION)
+    //      (the reservation is for its function not its position in the metadata short)
+    // TODO also you can reference a thingy alongside a metadata by doing mymod/myblock/12 <- the metadata
+
     // the string ID. Air is always null
     public final String id;
 

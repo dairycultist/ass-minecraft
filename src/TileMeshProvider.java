@@ -9,11 +9,15 @@ public abstract class TileMeshProvider {
      * at the same global position).
      * 
      * localX/Y/Z are relative to the mesh being built
-     * globalX/Y/Z are for polling the tileWorld for more information about this tile (i.e. metadata) or its neighborhood
+     * 
+     * tileInstance gives us (among other things):
+     *   globalX/Y/Z for polling the tileWorld for information about this tile's neighborhood
+     *   the tile's metadata
+     *   the Tile, which tells us how to parse the metadata
      */
     public abstract void appendToBuilder(MeshPartBuilder builder,
                                         int localX, int localY, int localZ,
-                                        int globalX, int globalY, int globalZ,
+                                        TileWorld.TileInstance tileInstance,
                                         TileWorld tileWorld,
                                         Random random);
     
