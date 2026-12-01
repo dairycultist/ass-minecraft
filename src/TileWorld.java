@@ -308,8 +308,10 @@ public class TileWorld implements Disposable {
         /** Sets the tile represented by this TileInstance to the Tile with the given id,
          * and also sets its metadata.
          * After calling this function, at least 1 chunk will be dirty.
+         * 
+         * bareID means the Tile ID but without a metadata at the end (i.e. mod/tile, not mod/tile/1)
          */
-        public void setTile(String id, short metadata) {
+        public void setTile(String bareId, short metadata) {
 
             tile = ModLoader.idToTile.get(id);
             this.metadata = metadata;
@@ -321,6 +323,9 @@ public class TileWorld implements Disposable {
         }
 
         public void setTile(String id) {
+
+            // TODO strip out the metadata from the id, defaulting to 0 if it doesn't exist
+
             setTile(id, (short) 0);
         }
     }
