@@ -10,7 +10,7 @@ public class Tile {
 
     // the internal representation of the Tile, for storing in chunks and stuff. use its
     // string ID for everything else. Air is always 0
-    public final int index;
+    public final short index;
 
     // each Tile instance has-a TileMeshProvider instance that determines how
     // that Tile will be added to the chunk mesh. TileMeshProviders determine the mesh
@@ -20,7 +20,7 @@ public class Tile {
 
     // TODO collisionProvider (one method that takes in an entity + a TileInstance (so you get position and metadata) and returns a boolean)
 
-    public Tile(String id, int index, TileMeshProvider meshProvider) {
+    public Tile(String id, short index, TileMeshProvider meshProvider) {
         this.id = id;
         this.index = index;
         this.meshProvider = meshProvider;

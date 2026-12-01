@@ -1,7 +1,7 @@
 
 public class MovingEntity extends Entity {
 
-    public static final float GRAVITY = 20.0f;
+    public static final float GRAVITY = 28.0f;
 
     public float dx, dy, dz;
     public boolean isGrounded;

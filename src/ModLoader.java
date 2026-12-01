@@ -161,7 +161,7 @@ public class ModLoader {
         ArrayList<Tile> typesConstruct = new ArrayList<Tile>();
 
         // air is always the first tile type
-        Tile airTile = new Tile(null, 0, new EmptyTileMeshProvider());
+        Tile airTile = new Tile(null, (short) 0, new EmptyTileMeshProvider());
         typesConstruct.add(airTile);
         idToTile.put(null, airTile);
 
@@ -190,7 +190,7 @@ public class ModLoader {
                         TextureAtlas.AtlasRegion region = tileAtlas.findRegion(tex0[0]);
 
                         String id = namespace + "/" + name[0];
-                        int index = typesConstruct.size();
+                        short index = (short) typesConstruct.size();
 
                         Tile tile = new Tile(id, index, new BlockTileMeshProvider(region.getU(), region.getV(), region.getU2(), region.getV2()));
                         typesConstruct.add(tile);

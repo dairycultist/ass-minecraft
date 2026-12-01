@@ -4,6 +4,9 @@ import com.badlogic.gdx.math.MathUtils;
 
 public class Player extends MovingEntity {
 
+    public static final float MOVE_SPEED = 3.5f;
+    public static final float MOVE_ACCEL = 12.0f;
+
     public Player(float radius, float height) {
         super(radius, height);
     }
@@ -33,11 +36,11 @@ public class Player extends MovingEntity {
             inputHorizontal -= 1.0;
         }
 
-        dx = MathUtils.lerp(dx, (float) (-inputVertical * Math.sin(yaw) +  inputHorizontal * Math.cos(yaw)) * 6.0f, 10.0f * delta);
-        dz = MathUtils.lerp(dz, (float) (-inputVertical * Math.cos(yaw) + -inputHorizontal * Math.sin(yaw)) * 6.0f, 10.0f * delta);
+        dx = MathUtils.lerp(dx, (float) (-inputVertical * Math.sin(yaw) +  inputHorizontal * Math.cos(yaw)) * MOVE_SPEED, MOVE_ACCEL * delta);
+        dz = MathUtils.lerp(dz, (float) (-inputVertical * Math.cos(yaw) + -inputHorizontal * Math.sin(yaw)) * MOVE_SPEED, MOVE_ACCEL * delta);
 
         if (Gdx.input.isKeyPressed(Input.Keys.SPACE) && isGrounded) {
-            dy = 10.0f;
+            dy = 8.0f;
         }
         
         super.process(delta, tileWorld);

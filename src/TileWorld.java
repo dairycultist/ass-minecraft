@@ -173,7 +173,7 @@ public class TileWorld implements Disposable {
 
         Model model;
         ModelInstance instance;
-        int[] tileData; // currently each entry is an int[1] just storing the tile's index, but eventually it might grow to include metadata and stuff
+        short[] tileData; // currently each entry is an short[1] just storing the tile's index, but eventually it might grow to include metadata and stuff
         boolean dirty;
         final TileWorld world;
         final int x, y, z; // global block coordinates
@@ -185,7 +185,7 @@ public class TileWorld implements Disposable {
             y = chunkY * CHUNK_DIM;
             z = chunkZ * CHUNK_DIM;
 
-            tileData = new int[CHUNK_DIM * CHUNK_DIM * CHUNK_DIM];
+            tileData = new short[CHUNK_DIM * CHUNK_DIM * CHUNK_DIM];
 
             model = new Model(); // remesh disposes the existing model before remeshing, so give it one now so we don't NullPointerException
             instance = new ModelInstance(model); // so drawing doesn't give a NullPointerException
@@ -195,7 +195,7 @@ public class TileWorld implements Disposable {
             return new TileInstance(this, globalX, globalY, globalZ, ModLoader.tiles[tileData[globalToTileIndex(globalX, globalY, globalZ)]]);
         }
 
-        void globalSet(int tileId, int globalX, int globalY, int globalZ) {
+        void globalSet(short tileId, int globalX, int globalY, int globalZ) {
             tileData[globalToTileIndex(globalX, globalY, globalZ)] = tileId;
         }
 
