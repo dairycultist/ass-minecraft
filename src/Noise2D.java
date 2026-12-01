@@ -2,14 +2,30 @@ import com.badlogic.gdx.math.Interpolation;
 
 public class Noise2D {
 
+    private final double xFac, yFac, amplitude; // these are used for deterministic rng
+    private final double celSize;
+
     // we're making this something you instance so that we can memoize corners at some point
-    // plus configure settings like celSize and seed I guess
-    public Noise2D() {
+    
+    /** Sets up the Noise2D with a random seed.
+     * celSize is functionally just scale.
+     */
+    public Noise2D(double celSize) {
+
+        xFac      = (Math.random() + 1) * 12.9898;
+        yFac      = (Math.random() + 1) * 78.233;
+        amplitude = (Math.random() + 1) * 43758.5453123;
+
+        this.celSize = celSize;
     }
 
-    public double perlin2D(double x, double y) {
+    // public Noise2D(double celSize, int seed) {
+    // }
 
-        final double celSize = 16;
+    /** Takes in an arbitrary 2D point and returns a value representing the height of a perlin
+     * noise texture at that point based on this Noise2D's settings.
+     */
+    public double perlin2D(double x, double y) {
 
         double[] dots = { 0, 0, 0, 0 };
 
@@ -23,7 +39,7 @@ public class Noise2D {
             int newCelX = celX + i % 2;
             int newCelY = celY + (i < 2 ? 0 : 1);
 
-            double randomAngle = Math.sin(newCelX * 12.9898 + newCelY * 78.233) * 43758.5453123;
+            double randomAngle = Math.sin(newCelX * xFac + newCelY * yFac) * amplitude;
             randomAngle -= Math.floor(randomAngle);
             randomAngle *= Math.PI * 2.0;
         

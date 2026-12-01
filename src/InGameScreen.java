@@ -53,13 +53,14 @@ public class InGameScreen implements Screen {
         tileWorld = new TileWorld();
 
         // init basic tileWorld terrain for testing
-        Noise2D noise = new Noise2D();
+        Noise2D noise0 = new Noise2D(16);
+        Noise2D noise1 = new Noise2D(16 / 2.27);
         Random rand = new Random();
 
         for (int z = -30; z < 30; z++) {
             for (int x = -30; x < 30; x++) {
 
-                int height = (int) ((noise.perlin2D(x, z) * 0.66 + noise.perlin2D(x * 2.27, z * 2.27) * 0.33) * 16) + 16;
+                int height = (int) ((noise0.perlin2D(x, z) * 0.66 + noise1.perlin2D(x, z) * 0.33) * 16) + 16;
 
                 for (int y = 0; y < height; y++)
                     tileWorld.getTileInstance(x, y, z).setTile(ModLoader.tiles[rand.nextInt(1, ModLoader.tiles.length)].id);
