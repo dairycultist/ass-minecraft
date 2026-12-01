@@ -160,7 +160,7 @@ public class TileWorld implements Disposable {
         globalY = Math.floorMod(globalY, Chunk.CHUNK_DIM);
         globalZ = Math.floorMod(globalZ, Chunk.CHUNK_DIM);
 
-        return globalX + globalZ * Chunk.CHUNK_DIM + globalY * Chunk.CHUNK_DIM * Chunk.CHUNK_DIM;
+        return (globalX + globalZ * Chunk.CHUNK_DIM + globalY * Chunk.CHUNK_DIM * Chunk.CHUNK_DIM) * Chunk.TILE_INTERNAL_SIZE;
     }
 
     /** cubic chunks, with block data ordered x,z,y
@@ -170,10 +170,11 @@ public class TileWorld implements Disposable {
     private class Chunk implements Disposable {
 
         static final int CHUNK_DIM = 8;
+        static final int TILE_INTERNAL_SIZE = 1;
 
         Model model;
         ModelInstance instance;
-        short[] tileData; // currently each entry is an short[1] just storing the tile's index, but eventually it might grow to include metadata and stuff
+        short[] tileData; // each entry is a short[TILE_INTERNAL_SIZE] storing the tile's index (and TODO metadata)
         boolean dirty;
         final TileWorld world;
         final int x, y, z; // global block coordinates
@@ -195,8 +196,13 @@ public class TileWorld implements Disposable {
             return new TileInstance(this, globalX, globalY, globalZ, ModLoader.tiles[tileData[globalToTileIndex(globalX, globalY, globalZ)]]);
         }
 
-        void globalSet(short tileId, int globalX, int globalY, int globalZ) {
-            tileData[globalToTileIndex(globalX, globalY, globalZ)] = tileId;
+        /** Sets based on the way tileData is stored raw, rather than through a TileInstance (not suited for this internal stuff). */
+        void globalSetRaw(short tileId, int globalX, int globalY, int globalZ) {
+
+            int startIndex = globalToTileIndex(globalX, globalY, globalZ);
+
+            tileData[startIndex]     = tileId;
+            // tileData[startIndex + 1] = metadata;
         }
 
         boolean contains(int globalX, int globalY, int globalZ) {
@@ -282,7 +288,7 @@ public class TileWorld implements Disposable {
         public void setTile(String id) {
 
             tile = ModLoader.idToTile.get(id);
-            source.globalSet(tile.index, x, y, z);
+            source.globalSetRaw(tile.index, x, y, z);
             source.dirty = true;
         }
     }
