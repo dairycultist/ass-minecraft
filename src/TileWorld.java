@@ -160,7 +160,12 @@ public class TileWorld implements Disposable {
         globalY = Math.floorMod(globalY, Chunk.CHUNK_DIM);
         globalZ = Math.floorMod(globalZ, Chunk.CHUNK_DIM);
 
-        return (globalX + globalZ * Chunk.CHUNK_DIM + globalY * Chunk.CHUNK_DIM * Chunk.CHUNK_DIM) * Chunk.TILE_INTERNAL_SIZE;
+        return localToTileIndex(globalX, globalY, globalZ);
+    }
+
+    private static int localToTileIndex(int localX, int localY, int localZ) {
+
+        return (localX + localZ * Chunk.CHUNK_DIM + localY * Chunk.CHUNK_DIM * Chunk.CHUNK_DIM) * Chunk.TILE_INTERNAL_SIZE;
     }
 
     /** cubic chunks, with block data ordered x,z,y
@@ -170,7 +175,7 @@ public class TileWorld implements Disposable {
     private class Chunk implements Disposable {
 
         static final int CHUNK_DIM = 8;
-        static final int TILE_INTERNAL_SIZE = 1;
+        static final int TILE_INTERNAL_SIZE = 2;
 
         Model model;
         ModelInstance instance;
@@ -186,7 +191,7 @@ public class TileWorld implements Disposable {
             y = chunkY * CHUNK_DIM;
             z = chunkZ * CHUNK_DIM;
 
-            tileData = new short[CHUNK_DIM * CHUNK_DIM * CHUNK_DIM];
+            tileData = new short[CHUNK_DIM * CHUNK_DIM * CHUNK_DIM * TILE_INTERNAL_SIZE];
 
             model = new Model(); // remesh disposes the existing model before remeshing, so give it one now so we don't NullPointerException
             instance = new ModelInstance(model); // so drawing doesn't give a NullPointerException
@@ -232,7 +237,8 @@ public class TileWorld implements Disposable {
                     for (int x = 0; x < CHUNK_DIM; x++) {
 
                         random.setSeed(x * 3 + y * 5 + z * 7);
-                        ModLoader.tiles[tileData[x + z * CHUNK_DIM + y * CHUNK_DIM * CHUNK_DIM]].meshProvider
+
+                        ModLoader.tiles[tileData[localToTileIndex(x, y, z)]].meshProvider
                             .appendToBuilder(
                                 meshBuilder,
                                 x, y, z,
