@@ -59,7 +59,7 @@ public class InGameScreen implements Screen {
         for (int z = -30; z < 30; z++) {
             for (int x = -30; x < 30; x++) {
 
-                int height = (int) (noise.perlin2D(x, z) * 10.0) + 10;
+                int height = (int) ((noise.perlin2D(x, z) * 0.66 + noise.perlin2D(x * 2.27, z * 2.27) * 0.33) * 16) + 16;
 
                 for (int y = 0; y < height; y++)
                     tileWorld.getTileInstance(x, y, z).setTile(ModLoader.tiles[rand.nextInt(1, ModLoader.tiles.length)].id);

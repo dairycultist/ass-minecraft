@@ -201,7 +201,7 @@ public class TileWorld implements Disposable {
 
         boolean contains(int globalX, int globalY, int globalZ) {
 
-            return globalX >= x && globalY >= y && globalZ >= globalZ
+            return globalX >= x && globalY >= y && globalZ >= z
                 && globalX < x + CHUNK_DIM
                 && globalY < y + CHUNK_DIM
                 && globalZ < z + CHUNK_DIM;
