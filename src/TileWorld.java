@@ -313,7 +313,7 @@ public class TileWorld implements Disposable {
          */
         public void setTile(String bareId, short metadata) {
 
-            tile = ModLoader.idToTile.get(id);
+            tile = ModLoader.idToTile.get(bareId);
             this.metadata = metadata;
 
             source.globalSetRaw(tile.index, metadata, x, y, z);
@@ -324,9 +324,14 @@ public class TileWorld implements Disposable {
 
         public void setTile(String id) {
 
-            // TODO strip out the metadata from the id, defaulting to 0 if it doesn't exist
+            String[] parts = id.split("/");
 
-            setTile(id, (short) 0);
+            if (parts.length == 2) {
+                // metadata defaults to 0 if it isn't specified in the id (i.e. the id is bare)
+                setTile(id, (short) 0);
+            } else {
+                setTile(parts[0] + "/" + parts[1], Short.parseShort(parts[2]));
+            }
         }
     }
 
