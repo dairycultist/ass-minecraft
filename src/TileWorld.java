@@ -198,16 +198,26 @@ public class TileWorld implements Disposable {
         }
 
         TileInstance globalGet(int globalX, int globalY, int globalZ) {
-            return new TileInstance(this, globalX, globalY, globalZ, ModLoader.tiles[tileData[globalToTileIndex(globalX, globalY, globalZ)]]);
+
+            int startIndex = globalToTileIndex(globalX, globalY, globalZ);
+
+            return new TileInstance(this, globalX, globalY, globalZ, ModLoader.tiles[tileData[startIndex]], tileData[startIndex + 1]);
+        }
+
+        TileInstance localGet(int localX, int localY, int localZ) {
+
+            int startIndex = localToTileIndex(localX, localY, localZ);
+
+            return new TileInstance(this, localX + this.x, localY + this.y, localZ + this.z, ModLoader.tiles[tileData[startIndex]], tileData[startIndex + 1]);
         }
 
         /** Sets based on the way tileData is stored raw, rather than through a TileInstance (not suited for this internal stuff). */
-        void globalSetRaw(short tileId, int globalX, int globalY, int globalZ) {
+        void globalSetRaw(short tileId, short metadata, int globalX, int globalY, int globalZ) {
 
             int startIndex = globalToTileIndex(globalX, globalY, globalZ);
 
             tileData[startIndex]     = tileId;
-            // tileData[startIndex + 1] = metadata;
+            tileData[startIndex + 1] = metadata;
         }
 
         boolean contains(int globalX, int globalY, int globalZ) {
@@ -238,7 +248,7 @@ public class TileWorld implements Disposable {
 
                         random.setSeed(x * 3 + y * 5 + z * 7);
 
-                        TileInstance instance = globalGet(x + this.x, y + this.y, z + this.z);
+                        TileInstance instance = localGet(x, y, z);
 
                         instance.tile.meshProvider.appendToBuilder(
                             meshBuilder,
@@ -267,22 +277,27 @@ public class TileWorld implements Disposable {
 
         public final int x, y, z; // global
 
-        // TODO also store metadata
         private Tile tile;
+        private short metadata;
         private final Chunk source;
 
         /** Make sure the tile parameter is the actual tile at the global position in the source chunk. */
-        private TileInstance(Chunk source, int globalX, int globalY, int globalZ, Tile tile) {
+        private TileInstance(Chunk source, int globalX, int globalY, int globalZ, Tile tile, short metadata) {
 
             this.source = source;
             this.x = globalX;
             this.y = globalY;
             this.z = globalZ;
             this.tile = tile;
+            this.metadata = metadata;
         }
 
         public Tile getTile() {
             return tile;
+        }
+
+        public short getMetadata() {
+            return metadata;
         }
 
         // a helper since instance.getTile().meshProvider.isSideOcclusive(...) is so long
@@ -290,14 +305,23 @@ public class TileWorld implements Disposable {
             return tile.meshProvider.isSideOcclusive(instance, side);
         }
 
-        /** Sets the tile represented by this TileInstance to the Tile with the given id.
+        /** Sets the tile represented by this TileInstance to the Tile with the given id,
+         * and also sets its metadata.
          * After calling this function, at least 1 chunk will be dirty.
          */
-        public void setTile(String id) {
+        public void setTile(String id, short metadata) {
 
             tile = ModLoader.idToTile.get(id);
-            source.globalSetRaw(tile.index, x, y, z);
+            this.metadata = metadata;
+
+            source.globalSetRaw(tile.index, metadata, x, y, z);
             source.dirty = true;
+
+            // TODO we should find out which situations we want to dirty adjacent chunks too (since dynamic meshing)
+        }
+
+        public void setTile(String id) {
+            setTile(id, (short) 0);
         }
     }
 
