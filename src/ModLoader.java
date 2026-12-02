@@ -188,16 +188,19 @@ public class ModLoader {
 
                     } else {
 
+                        // determine what the id of the tile will be
+                        String id = namespace + "/" + name[0];
+
+                        // use tex0 to determine where in the texture atlas our sole texture is
+                        // TODO multiple textures (probably just require all TileMeshProviders
+                        // to take an AtlasRegion[] in their constructor)
                         TextureAtlas.AtlasRegion region = tileAtlas.findRegion(tex0[0]);
 
                         if (region == null) {
 
-                            System.out.println("Warning: A tile was not loaded because it had an invalid tex0 \"" + tex0[0] + "\"!");
+                            System.out.println("Warning: Tile \"" + id + "\" was not loaded because it had an invalid tex0 \"" + tex0[0] + "\"!");
 
                         } else {
-
-                            String id = namespace + "/" + name[0];
-                            short index = (short) typesConstruct.size();
 
                             TileMeshProvider provider = null;
 
@@ -206,7 +209,7 @@ public class ModLoader {
                                     provider = new BlockTileMeshProvider(region.getU(), region.getV(), region.getU2(), region.getV2());
                                     break;
                                 default:
-                                    System.out.println("Warning: A tile was not loaded because it had an invalid model type \"" + model[0] + "\"!");
+                                    System.out.println("Warning: Tile \"" + id + "\" was not loaded because it had an invalid model type \"" + model[0] + "\"!");
                                     break;
                             }
 
@@ -218,6 +221,7 @@ public class ModLoader {
 
                                 provider.requestMetadata(metadataLabels);
 
+                                short index = (short) typesConstruct.size();
                                 Tile tile = new Tile(id, index, metadataLabels.toArray(new Tile.MetadataLabel[0]), provider);
                                 typesConstruct.add(tile);
                                 idToTile.put(id, tile);
