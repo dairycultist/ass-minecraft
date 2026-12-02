@@ -162,7 +162,7 @@ public class ModLoader {
         ArrayList<Tile> typesConstruct = new ArrayList<Tile>();
 
         // air is always the first tile type
-        Tile airTile = new Tile(null, (short) 0, null, new EmptyTileMeshProvider());
+        Tile airTile = new Tile(null, (short) 0, null, new EmptyTileMeshProvider(null));
         typesConstruct.add(airTile);
         idToTile.put(null, airTile);
 
@@ -191,22 +191,22 @@ public class ModLoader {
                         // determine what the id of the tile will be
                         String id = namespace + "/" + name[0];
 
-                        // use tex0 to determine where in the texture atlas our sole texture is
-                        // TODO multiple textures (probably just require all TileMeshProviders
-                        // to take an AtlasRegion[] in their constructor)
-                        TextureAtlas.AtlasRegion region = tileAtlas.findRegion(tex0[0]);
+                        // use 'tex0' to determine where in the texture atlas our sole texture is
+                        // TODO loading multiple textures
+                        TextureAtlas.AtlasRegion[] regions = new TextureAtlas.AtlasRegion[] { tileAtlas.findRegion(tex0[0]) };
 
-                        if (region == null) {
+                        if (regions[0] == null) {
 
                             System.out.println("Warning: Tile \"" + id + "\" was not loaded because it had an invalid tex0 \"" + tex0[0] + "\"!");
 
                         } else {
 
+                            // use 'model' to determine what TileMeshProvider this tile will use
                             TileMeshProvider provider = null;
 
                             switch (model[0]) {
                                 case "BLOCK":
-                                    provider = new BlockTileMeshProvider(region.getU(), region.getV(), region.getU2(), region.getV2());
+                                    provider = new BlockTileMeshProvider(regions);
                                     break;
                                 default:
                                     System.out.println("Warning: Tile \"" + id + "\" was not loaded because it had an invalid model type \"" + model[0] + "\"!");

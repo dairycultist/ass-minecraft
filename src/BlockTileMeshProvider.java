@@ -1,3 +1,4 @@
+import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.graphics.g3d.utils.MeshPartBuilder;
 
 import java.util.Random;
@@ -7,12 +8,13 @@ public class BlockTileMeshProvider extends TileMeshProvider {
 
     private final float u0, v0, u1, v1;
 
-    public BlockTileMeshProvider(float u0, float v0, float u1, float v1) {
+    public BlockTileMeshProvider(TextureAtlas.AtlasRegion[] regions) {
+        super(regions);
 
-        this.u0 = u0;
-        this.v0 = v0;
-        this.u1 = u1;
-        this.v1 = v1;
+        this.u0 = regions[0].getU();
+        this.v0 = regions[0].getV();
+        this.u1 = regions[0].getU2();
+        this.v1 = regions[0].getV2();
     }
 
     public void requestMetadata(TreeSet<Tile.MetadataLabel> set) {
