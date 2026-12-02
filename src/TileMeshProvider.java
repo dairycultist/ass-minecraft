@@ -5,6 +5,7 @@ import java.util.Random;
 
 public abstract class TileMeshProvider implements Tile.MetadataRequester {
 
+    // For consistency, all TileMeshProviders should try to implement a constructor with this prototype.
     public TileMeshProvider(TextureAtlas.AtlasRegion[] regions) {
     }
 

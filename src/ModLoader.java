@@ -197,7 +197,7 @@ public class ModLoader {
 
                         if (regions[0] == null) {
 
-                            System.out.println("Warning: Tile \"" + id + "\" was not loaded because it had an invalid tex0 \"" + tex0[0] + "\"!");
+                            System.out.println("Warning: Tile \"" + id + "\" was not loaded because it uses an unknown texture \"" + tex0[0] + "\"!");
 
                         } else {
 
@@ -207,9 +207,10 @@ public class ModLoader {
                             switch (model[0]) {
                                 case "BLOCK":
                                     provider = new BlockTileMeshProvider(regions);
+                                    // TODO maybe give a little warning if they specified more textures than the model uses
                                     break;
                                 default:
-                                    System.out.println("Warning: Tile \"" + id + "\" was not loaded because it had an invalid model type \"" + model[0] + "\"!");
+                                    System.out.println("Warning: Tile \"" + id + "\" was not loaded because it uses an unknown model \"" + model[0] + "\"!");
                                     break;
                             }
 
@@ -248,6 +249,8 @@ public class ModLoader {
                     model[0] = parts[1];
                 } else if (parts[0].equals("tex0")) {
                     tex0[0] = parts[1];
+                } else {
+                    System.out.println("Warning: Unknown parameter \"" + parts[0] + "\" found while loading a tile!");
                 }
 
             } else if (line.startsWith("#tileType")) {
