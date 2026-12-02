@@ -14,6 +14,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.TreeSet;
 
 import javax.imageio.ImageIO;
 
@@ -192,12 +193,15 @@ public class ModLoader {
                         String id = namespace + "/" + name[0];
                         short index = (short) typesConstruct.size();
 
-                        // tile metadata initialization; the metadata of a tile isn't explicitly provided in mod files,
-                        // but instead inferred from the tile's properties (models, logical stuff, etc that implement
-                        // MetadataRequester). use that to generate vvvv
-                        Tile.MetadataLabel[] metadataLabels = new Tile.MetadataLabel[0];
+                        TileMeshProvider provider = new BlockTileMeshProvider(region.getU(), region.getV(), region.getU2(), region.getV2());
 
-                        Tile tile = new Tile(id, index, metadataLabels, new BlockTileMeshProvider(region.getU(), region.getV(), region.getU2(), region.getV2()));
+                        // generate a set of MetadataLabels determined by the tile's constituent
+                        // properties (anything that implements MetadataRequester)
+                        TreeSet<Tile.MetadataLabel> metadataLabels = new TreeSet<Tile.MetadataLabel>();
+
+                        provider.requestMetadata(metadataLabels);
+
+                        Tile tile = new Tile(id, index, metadataLabels.toArray(new Tile.MetadataLabel[0]), provider);
                         typesConstruct.add(tile);
                         idToTile.put(id, tile);
                     }

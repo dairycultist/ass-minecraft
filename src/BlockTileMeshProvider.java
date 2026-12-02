@@ -1,6 +1,7 @@
 import com.badlogic.gdx.graphics.g3d.utils.MeshPartBuilder;
 
 import java.util.Random;
+import java.util.TreeSet;
 
 public class BlockTileMeshProvider extends TileMeshProvider {
 
@@ -12,6 +13,12 @@ public class BlockTileMeshProvider extends TileMeshProvider {
         this.v0 = v0;
         this.u1 = u1;
         this.v1 = v1;
+    }
+
+    public void requestMetadata(TreeSet<Tile.MetadataLabel> set) {
+
+        set.add(Tile.MetadataLabel.XYZ_6_ROTATION);
+        set.add(Tile.MetadataLabel.XZ_2_ROTATION); // just for testing, this mesh provider won't actually be requesting metadata
     }
 
     public void appendToBuilder(MeshPartBuilder builder,

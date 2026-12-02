@@ -1,6 +1,7 @@
 import com.badlogic.gdx.graphics.g3d.utils.MeshPartBuilder;
 
 import java.util.Random;
+import java.util.TreeSet;
 
 public class EmptyTileMeshProvider extends TileMeshProvider {
 
@@ -13,6 +14,9 @@ public class EmptyTileMeshProvider extends TileMeshProvider {
 
     public boolean isSideOcclusive(TileWorld.TileInstance instance, Tile.Side side) {
         return false;
+    }
+
+    public void requestMetadata(TreeSet<Tile.MetadataLabel> set) {
     }
 }
 

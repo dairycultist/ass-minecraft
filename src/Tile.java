@@ -1,3 +1,4 @@
+import java.util.TreeSet;
 
 public class Tile {
 
@@ -12,6 +13,14 @@ public class Tile {
     // TODO items will also have metadata but like a separate one
     public enum MetadataLabel {
         XZ_2_ROTATION, XYZ_3_ROTATION, XZ_4_ROTATION, XYZ_6_ROTATION
+    }
+
+    public interface MetadataRequester {
+
+        // things like models and tilelogics implement this to tell the modloader "hey make
+        // sure to have this tile register this metadata to itself, I'm gonna be using it".
+        // uses TreeSet because of automatic sorting and automatic no duplicates
+        public void requestMetadata(TreeSet<MetadataLabel> set);
     }
 
     // Mappings from MetadataLabel to bit positions/lengths in the metadata short for
@@ -40,17 +49,23 @@ public class Tile {
         this.index = index;
         this.meshProvider = meshProvider;
 
-        // TODO initialize metadataLabelToSubsection using metadataLabels
-        // since metadata subsections are generated the same way every time (assuming the metadata labels you
-        // give it are the same in the same order), you are safe to refer to metadata by just a single short value
-        metadataLabelToSubsection = new int[MetadataLabel.values().length][2];
+        this.metadataLabelToSubsection = new int[MetadataLabel.values().length][2];
 
+        // TODO initialize metadataLabelToSubsection using metadataLabels. should be deterministic
+        // so that the same array (assumed to be sorted) results in the same mapping (allowing you
+        // to refer to metadata by just a single short value)
         if (metadataLabels != null) {
 
+            System.out.println(index + " is requesting metadataLabels:");
+
+            for (MetadataLabel label : metadataLabels) {
+                
+                System.out.println(label.name());
+            }
         }
     }
 
-    public short getMetadataBits(String metadataId) {
+    public short getMetadataBits(MetadataLabel metadataLabel) {
 
         // TODO implement; e.g. if metadata is 1011 and "size" maps to the second byte with length 2, it returns 01
 
