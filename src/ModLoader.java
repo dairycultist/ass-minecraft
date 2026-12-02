@@ -161,7 +161,7 @@ public class ModLoader {
         ArrayList<Tile> typesConstruct = new ArrayList<Tile>();
 
         // air is always the first tile type
-        Tile airTile = new Tile(null, (short) 0, new EmptyTileMeshProvider());
+        Tile airTile = new Tile(null, (short) 0, null, new EmptyTileMeshProvider());
         typesConstruct.add(airTile);
         idToTile.put(null, airTile);
 
@@ -192,7 +192,12 @@ public class ModLoader {
                         String id = namespace + "/" + name[0];
                         short index = (short) typesConstruct.size();
 
-                        Tile tile = new Tile(id, index, new BlockTileMeshProvider(region.getU(), region.getV(), region.getU2(), region.getV2()));
+                        // tile metadata initialization; the metadata of a tile isn't explicitly provided in mod files,
+                        // but instead inferred from the tile's properties (models, logical stuff, etc that implement
+                        // MetadataRequester). use that to generate vvvv
+                        Tile.MetadataLabel[] metadataLabels = new Tile.MetadataLabel[0];
+
+                        Tile tile = new Tile(id, index, metadataLabels, new BlockTileMeshProvider(region.getU(), region.getV(), region.getU2(), region.getV2()));
                         typesConstruct.add(tile);
                         idToTile.put(id, tile);
                     }

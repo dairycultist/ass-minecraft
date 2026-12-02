@@ -11,7 +11,8 @@ public abstract class TileMeshProvider {
      * localX/Y/Z are relative to the mesh being built
      * 
      * tileInstance gives us (among other things):
-     *   globalX/Y/Z for polling the tileWorld for information about this tile's neighborhood
+     *   globalX/Y/Z for polling the tileWorld for information about this tile's neighborhood (you should
+     *     only really do 1 block away since that's all that chunk dirtying is expecting)
      *   the tile's metadata
      *   the Tile, which tells us how to parse the metadata
      */

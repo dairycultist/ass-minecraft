@@ -19,6 +19,10 @@ import java.util.Random;
  */
 public class TileWorld implements Disposable {
 
+    // TODO
+    // - tile raycasting (not that hard)
+    // - ensuring tiles that change on a chunk boundary also dirty the adjacent chunk (ezpz)
+
     private ArrayList<Chunk> chunks;
     private final Iterable<ModelInstance> iter;
 
@@ -319,7 +323,8 @@ public class TileWorld implements Disposable {
             source.globalSetRaw(tile.index, metadata, x, y, z);
             source.dirty = true;
 
-            // TODO we should find out which situations we want to dirty adjacent chunks too (since dynamic meshing)
+            // TODO dirty adjacent chunk if we're on the edge of this chunk (since dynamic meshing
+            // TODO requests that a block update should affect the 3x3 neighborhood around it)
         }
 
         public void setTile(String id) {
