@@ -190,33 +190,38 @@ public class ModLoader {
 
                         TextureAtlas.AtlasRegion region = tileAtlas.findRegion(tex0[0]);
 
-                        // TODO validate region
+                        if (region == null) {
 
-                        String id = namespace + "/" + name[0];
-                        short index = (short) typesConstruct.size();
+                            System.out.println("Warning: A tile was not loaded because it had an invalid tex0 \"" + tex0[0] + "\"!");
 
-                        TileMeshProvider provider = null;
+                        } else {
 
-                        switch (model[0]) {
-                            case "BLOCK":
-                                provider = new BlockTileMeshProvider(region.getU(), region.getV(), region.getU2(), region.getV2());
-                                break;
-                            default:
-                                System.out.println("Warning: A tile was not loaded because it had an invalid model type \"" + model[0] + "\"!");
-                                break;
-                        }
+                            String id = namespace + "/" + name[0];
+                            short index = (short) typesConstruct.size();
 
-                        if (provider != null) {
+                            TileMeshProvider provider = null;
 
-                            // generate a set of MetadataLabels determined by the tile's constituent
-                            // properties (anything that implements MetadataRequester)
-                            TreeSet<Tile.MetadataLabel> metadataLabels = new TreeSet<Tile.MetadataLabel>();
+                            switch (model[0]) {
+                                case "BLOCK":
+                                    provider = new BlockTileMeshProvider(region.getU(), region.getV(), region.getU2(), region.getV2());
+                                    break;
+                                default:
+                                    System.out.println("Warning: A tile was not loaded because it had an invalid model type \"" + model[0] + "\"!");
+                                    break;
+                            }
 
-                            provider.requestMetadata(metadataLabels);
+                            if (provider != null) {
 
-                            Tile tile = new Tile(id, index, metadataLabels.toArray(new Tile.MetadataLabel[0]), provider);
-                            typesConstruct.add(tile);
-                            idToTile.put(id, tile);
+                                // generate a set of MetadataLabels determined by the tile's constituent
+                                // properties (anything that implements MetadataRequester)
+                                TreeSet<Tile.MetadataLabel> metadataLabels = new TreeSet<Tile.MetadataLabel>();
+
+                                provider.requestMetadata(metadataLabels);
+
+                                Tile tile = new Tile(id, index, metadataLabels.toArray(new Tile.MetadataLabel[0]), provider);
+                                typesConstruct.add(tile);
+                                idToTile.put(id, tile);
+                            }
                         }
                     }
 
